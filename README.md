@@ -93,7 +93,7 @@
 <li>Predict whether a new message is Spam or Ham.</li>
 </ul>
 
-<a href="https://github.com/pranavkrkumar50-star/project/blob/main/email_spam_detection.ipynb">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/email_spam_detection%20(1).ipynb">
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
