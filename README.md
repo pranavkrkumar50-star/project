@@ -19,7 +19,7 @@
 <li>Evaluate model performance using regression metrics.</li>
 </ul>
 
-<a href="https://github.com/pranavkrkumar50-star/project/blob/main/customers_churn_prediction.ipynb">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/housing-price-prediction.ipynb">
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
