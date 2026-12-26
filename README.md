@@ -19,7 +19,7 @@
 <li>Evaluate model performance using regression metrics.</li>
 </ul>
 
-<a href="#">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/customers_churn_prediction.ipynb">
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
@@ -37,8 +37,8 @@
 <li>Apply Logistic Regression for churn prediction.</li>
 <li>Evaluate model accuracy and classification performance.</li>
 </ul>
-
-<a href="#">
+<a href="[https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_1_.ipynb](https://github.com/pranavkrkumar50-star/project/blob/main/customers_churn_prediction.ipynb)">
+  
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
@@ -51,19 +51,34 @@
 
 <ul>
 <li>Perform data cleaning and exploratory data analysis.</li>
+<li>Build and evaluate classification models.</li>
+</ul>
+
+<h4>PART 01: DECISION TREE</h4>
+<ul>
 <li>Build a Decision Tree classification model.</li>
 <li>Apply GridSearchCV for hyperparameter tuning.</li>
 <li>Use Cross Validation for model evaluation.</li>
-<li>Build a Random Forest classification model.</li>
-<li>Compare model performance and accuracy.</li>
 </ul>
 
-<a href="#">
-<img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
+<a href="[[YOUR_DECISION_TREE_LINK" target="_blan](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_2_.ipynb](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_1_.ipynb)">
+<img src="https://img.shields.io/badge/VIEW_DECISION_TREE-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
 <br><br>
 
+<h4>PART 02: RANDOM FOREST</h4>
+<ul>
+<li>Build a Random Forest classification model.</li>
+<li>Perform hyperparameter tuning.</li>
+<li>Compare model performance and accuracy.</li>
+</ul>
+
+<a href="[YOUR_RANDOM_FOREST_LINK" target="_blank](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_2_.ipynb)">
+<img src="https://img.shields.io/badge/VIEW_RANDOM_FOREST-2196F3?style=for-the-badge&logo=jupyter&logoColor=white">
+</a>
+
+<br><br>
 <!-- PROJECT 04 -->
 <h3>🟢 𝟎𝟒. 𝐒𝐌𝐒 𝐒𝐏𝐀𝐌 𝐃𝐄𝐓𝐄𝐂𝐓𝐈𝐎𝐍</h3>
 
@@ -78,7 +93,7 @@
 <li>Predict whether a new message is Spam or Ham.</li>
 </ul>
 
-<a href="#">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/email_spam_detection.ipynb">
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
