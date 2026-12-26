@@ -37,7 +37,7 @@
 <li>Apply Logistic Regression for churn prediction.</li>
 <li>Evaluate model accuracy and classification performance.</li>
 </ul>
-<a href="[https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_1_.ipynb](https://github.com/pranavkrkumar50-star/project/blob/main/customers_churn_prediction.ipynb)">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/customers_churn_prediction.ipynb">
   
 <img src="https://img.shields.io/badge/VIEW_NOTEBOOK-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
@@ -61,7 +61,7 @@
 <li>Use Cross Validation for model evaluation.</li>
 </ul>
 
-<a href="[[YOUR_DECISION_TREE_LINK" target="_blan](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_2_.ipynb](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_1_.ipynb)">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_1_.ipynb">
 <img src="https://img.shields.io/badge/VIEW_DECISION_TREE-00C853?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
@@ -74,7 +74,7 @@
 <li>Compare model performance and accuracy.</li>
 </ul>
 
-<a href="[YOUR_RANDOM_FOREST_LINK" target="_blank](https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_2_.ipynb)">
+<a href="https://github.com/pranavkrkumar50-star/project/blob/main/heart_disease_prediction_2_.ipynb">
 <img src="https://img.shields.io/badge/VIEW_RANDOM_FOREST-2196F3?style=for-the-badge&logo=jupyter&logoColor=white">
 </a>
 
