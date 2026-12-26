@@ -3,7 +3,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F00FF,50:E100FF,100:00C9FF&height=230&section=header&text=𝐏𝐑𝐀𝐍𝐀𝐕'S%20𝐏𝐑𝐎𝐉𝐄𝐂𝐓&fontSize=75&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=𝐃𝐀𝐓𝐀%20𝐒𝐂𝐈𝐄𝐍𝐂𝐄%20𝐒𝐓𝐔𝐃𝐄𝐍𝐓%20%7C%20𝐃𝐀𝐓𝐀%20𝐀𝐍𝐀𝐋𝐘𝐒𝐓&descSize=19&descAlignY=60" width="100%">
 <br>
 
-<h1><span style="color:#FF00AA;"> 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐌𝐘 𝐆𝐈𝐓𝐇𝐔𝐁 𝐖𝐎𝐑𝐋𝐃!</span></h1>
+<h1><span style="color:#FF00AA;"> 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐌𝐘 𝐆𝐈𝐓𝐇𝐔𝐁 </span></h1>
 
 <h3><span style="color:#00BFFF;">📊 𝐃𝐀𝐓𝐀 𝐒𝐂𝐈𝐄𝐍𝐂𝐄 𝐒𝐓𝐔𝐃𝐄𝐍𝐓 | 𝐃𝐀𝐓𝐀 𝐀𝐍𝐀𝐋𝐘𝐒𝐓 | 𝐀𝐈 & 𝐌𝐋 𝐄𝐍𝐓𝐇𝐔𝐒𝐈𝐀𝐒𝐓</span></h3>
 
