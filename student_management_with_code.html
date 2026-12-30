@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Management System</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f7; color: #16233b; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+h1 { border-bottom: 4px solid #1f4fbf; padding-bottom: 8px; }
+h2 { margin-top: 0; font-size: 1.15rem; }
+form, section { background: #fff; border: 1px solid #cfd8e6; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+[hidden] { display: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 12px; }
+label { display: block; }
+input { display: block; width: 100%; padding: 8px; font: inherit; border: 1px solid #9aa8bf; border-radius: 4px; }
+button { font: inherit; padding: 8px 14px; margin: 4px 4px 0 0; border: 1px solid #1f4fbf; border-radius: 4px; background: #1f4fbf; color: #fff; cursor: pointer; }
+button.plain { background: #fff; color: #1f4fbf; }
+button.danger { background: #fff; color: #b3261e; border-color: #b3261e; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde4ee; }
+#message { font-weight: 600; min-height: 1.5em; }
+#message.error { color: #b3261e; }
+.code { background: #fff; border: 1px dashed #1f4fbf; border-radius: 6px; padding: 12px; margin-bottom: 24px; }
+summary { font-weight: 600; cursor: pointer; }
+pre { overflow-x: auto; background: #16233b; color: #eef2f7; padding: 12px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Student Management System</h1>
+<details class="code" open><summary>Main menu: poora program</summary><h3>Python</h3><pre># 11. MAIN PROGRAM
+
+load_records()
+
+while True:
+
+    print(&quot;\n===== STUDENT MANAGEMENT SYSTEM =====&quot;)
+
+    print(&quot;Click 1  - Add Student&quot;)
+    print(&quot;Click 2  - View Students&quot;)
+    print(&quot;Click 3  - Search Student&quot;)
+    print(&quot;Click 4  - Update Student&quot;)
+    print(&quot;Click 5  - Delete Student&quot;)
+    print(&quot;Click 6  - Calculate Result&quot;)
+    print(&quot;Click 7  - Save Records&quot;)
+    print(&quot;Click 8  - Load Records&quot;)
+    print(&quot;Click 9  - Upload Student File (CSV/Excel)&quot;)
+    print(&quot;Click 10 - Create CSV Template&quot;)
+    print(&quot;Click 11 - Exit&quot;)
+
+    choice = input(&quot;\nEnter Your Choice: &quot;)
+
+    if choice == &quot;1&quot;:
+        add_student()
+
+    elif choice == &quot;2&quot;:
+        view_students()
+
+    elif choice == &quot;3&quot;:
+        search_student()
+
+    elif choice == &quot;4&quot;:
+        update_student()
+
+    elif choice == &quot;5&quot;:
+        delete_student()
+
+    elif choice == &quot;6&quot;:
+        calculate_result()
+
+    elif choice == &quot;7&quot;:
+        save_records()
+
+    elif choice == &quot;8&quot;:
+        load_records()
+
+    elif choice == &quot;9&quot;:
+        upload_student_file()
+
+    elif choice == &quot;10&quot;:
+        create_template()
+
+    elif choice == &quot;11&quot;:
+        save_records()
+        print(&quot;Thank You!&quot;)
+        break
+
+    else:
+        print(&quot;Invalid Choice!&quot;)</pre><h3>JavaScript</h3><pre>let students = load();
+
+function render() {
+  const q = $(&quot;search&quot;).value.trim().toLowerCase();
+  const list = students.filter(s =&gt;
+    String(s.roll).includes(q) || s.name.toLowerCase().includes(q));
+  $(&quot;rows&quot;).replaceChildren();
+
+  for (const s of list) {
+    const tr = $(&quot;rows&quot;).insertRow();
+    [s.roll, s.name, s.age, s.course, s.branch, s.percentage ?? &quot;-&quot;, s.grade ?? &quot;-&quot;]
+      .forEach(v =&gt; tr.insertCell().textContent = v);
+    const cell = tr.insertCell();
+    addButton(cell, &quot;Edit&quot;, &quot;plain&quot;, () =&gt; startEdit(s));
+    addButton(cell, &quot;Result&quot;, &quot;plain&quot;, () =&gt; openResult(s));
+    const del = addButton(cell, &quot;Delete&quot;, &quot;danger&quot;, () =&gt; {
+      if (del.textContent === &quot;Delete&quot;) { del.textContent = &quot;Confirm delete&quot;; return; }
+      students = students.filter(x =&gt; x !== s);
+      resetForm();
+      $(&quot;resultForm&quot;).hidden = true;
+      save(); render(); show(&quot;Student deleted.&quot;);
+    });
+  }
+
+  if (!list.length) {
+    const td = $(&quot;rows&quot;).insertRow().insertCell();
+    td.colSpan = 8;
+    td.textContent = students.length ? &quot;Student not found.&quot; : &quot;No student records yet. Add one above.&quot;;
+  }
+}</pre></details>
+
+
+  <form id="studentForm">
+    <h2 id="formTitle">Add student</h2>
+    <div class="grid">
+      <label>Roll number <input id="roll" type="number" min="1" step="1" required></label>
+      <label>Name <input id="name" required></label>
+      <label>Age <input id="age" type="number" min="1" step="1" required></label>
+      <label>Course <input id="course" required></label>
+      <label>Branch <input id="branch" required></label>
+    </div>
+    <button id="saveBtn">Add student</button>
+    <button type="button" id="cancelBtn" class="plain" hidden>Cancel</button>
+  </form>
+<details class="code" open><summary>Box 1: Add aur Update student</summary><h3>Python</h3><pre>def add_student():
+
+    roll = int(input(&quot;Enter Roll Number: &quot;))
+
+    for s in students:
+        if s[&quot;Roll Number&quot;] == roll:
+            print(&quot;Roll Number Already Exists!&quot;)
+            return
+
+    name = input(&quot;Enter Student Name: &quot;)
+    age = int(input(&quot;Enter Age: &quot;))
+    course = input(&quot;Enter Course: &quot;)
+    branch = input(&quot;Enter Branch: &quot;)
+
+    student = {
+        &quot;Roll Number&quot;: roll,
+        &quot;Name&quot;: name,
+        &quot;Age&quot;: age,
+        &quot;Course&quot;: course,
+        &quot;Branch&quot;: branch
+    }
+
+    students.append(student)
+
+    print(&quot;Student Added Successfully!&quot;)
+
+def update_student():
+
+    roll = int(input(&quot;Enter Roll Number to Update: &quot;))
+
+    for s in students:
+
+        if s[&quot;Roll Number&quot;] == roll:
+
+            s[&quot;Name&quot;] = input(&quot;Enter New Name: &quot;)
+            s[&quot;Age&quot;] = int(input(&quot;Enter New Age: &quot;))
+            s[&quot;Course&quot;] = input(&quot;Enter New Course: &quot;)
+            s[&quot;Branch&quot;] = input(&quot;Enter New Branch: &quot;)
+
+            print(&quot;Student Updated Successfully!&quot;)
+            return
+
+    print(&quot;Student Not Found!&quot;)</pre><h3>JavaScript</h3><pre>$(&quot;studentForm&quot;).onsubmit = e =&gt; {
+  e.preventDefault();
+  const data = {
+    roll: Number($(&quot;roll&quot;).value),
+    name: $(&quot;name&quot;).value.trim(),
+    age: Number($(&quot;age&quot;).value),
+    course: $(&quot;course&quot;).value.trim(),
+    branch: $(&quot;branch&quot;).value.trim()
+  };
+  if (editRoll === null) {
+    if (students.some(s =&gt; s.roll === data.roll)) return show(&quot;Roll number already exists.&quot;, true);
+    students.push(data);
+    show(&quot;Student added.&quot;);
+  } else {
+    Object.assign(students.find(s =&gt; s.roll === editRoll), data);
+    show(&quot;Student updated.&quot;);
+  }
+  save(); resetForm(); render();
+};
+
+function startEdit(s) {
+  editRoll = s.roll;
+  fields.forEach(f =&gt; $(f).value = s[f]);
+  $(&quot;roll&quot;).readOnly = true;
+  $(&quot;formTitle&quot;).textContent = &quot;Update student&quot;;
+  $(&quot;saveBtn&quot;).textContent = &quot;Update student&quot;;
+  $(&quot;cancelBtn&quot;).hidden = false;
+  $(&quot;studentForm&quot;).scrollIntoView();
+}</pre></details>
+
+
+  <form id="resultForm" hidden>
+    <h2 id="resultTitle">Calculate result</h2>
+    <div class="grid">
+      <label>Python marks <input id="m1" type="number" min="0" max="100" step="any" required></label>
+      <label>Java marks <input id="m2" type="number" min="0" max="100" step="any" required></label>
+      <label>Maths marks <input id="m3" type="number" min="0" max="100" step="any" required></label>
+    </div>
+    <button>Calculate</button>
+    <button type="button" id="closeResult" class="plain">Close</button>
+  </form>
+<details class="code" open><summary>Box 2: Result (Students table me Result button dabane par khulta hai)</summary><h3>Python</h3><pre>def calculate_result():
+
+    roll = int(input(&quot;Enter Roll Number: &quot;))
+
+    for s in students:
+
+        if s[&quot;Roll Number&quot;] == roll:
+
+            m1 = float(input(&quot;Enter Python Marks: &quot;))
+            m2 = float(input(&quot;Enter Java Marks: &quot;))
+            m3 = float(input(&quot;Enter Maths Marks: &quot;))
+
+            total = m1 + m2 + m3
+            percentage = total / 3
+
+            if percentage &gt;= 90:
+                grade = &quot;A+&quot;
+
+            elif percentage &gt;= 80:
+                grade = &quot;A&quot;
+
+            elif percentage &gt;= 70:
+                grade = &quot;B&quot;
+
+            elif percentage &gt;= 60:
+                grade = &quot;C&quot;
+
+            elif percentage &gt;= 40:
+                grade = &quot;D&quot;
+
+            else:
+                grade = &quot;Fail&quot;
+
+            s[&quot;Percentage&quot;] = round(percentage, 2)
+            s[&quot;Grade&quot;] = grade
+
+            print(&quot;\n----- STUDENT RESULT -----&quot;)
+            print(&quot;Total Marks:&quot;, total)
+            print(&quot;Percentage:&quot;, round(percentage, 2), &quot;%&quot;)
+            print(&quot;Grade:&quot;, grade)
+
+            return
+
+    print(&quot;Student Not Found!&quot;)</pre><h3>JavaScript</h3><pre>function getGrade(p) {
+  if (p &gt;= 90) return &quot;A+&quot;;
+  if (p &gt;= 80) return &quot;A&quot;;
+  if (p &gt;= 70) return &quot;B&quot;;
+  if (p &gt;= 60) return &quot;C&quot;;
+  if (p &gt;= 40) return &quot;D&quot;;
+  return &quot;Fail&quot;;
+}
+
+$(&quot;resultForm&quot;).onsubmit = e =&gt; {
+  e.preventDefault();
+  const s = students.find(x =&gt; x.roll === resultRoll);
+  if (!s) return;
+  const total = Number($(&quot;m1&quot;).value) + Number($(&quot;m2&quot;).value) + Number($(&quot;m3&quot;).value);
+  const p = total / 3;
+  s.percentage = Math.round(p * 100) / 100;
+  s.grade = getGrade(p);
+  save(); render();
+  show(`Total: ${total}, Percentage: ${s.percentage}%, Grade: ${s.grade}`);
+};</pre></details>
+
+
+  <p id="message" role="status"></p>
+
+  <section>
+    <h2>Students</h2>
+    <input id="search" type="search" placeholder="Search by roll number or name" aria-label="Search students">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Roll</th><th>Name</th><th>Age</th><th>Course</th><th>Branch</th><th>%</th><th>Grade</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+<details class="code" open><summary>Box 3: View, Search aur Delete</summary><h3>Python</h3><pre>def view_students():
+
+    if len(students) == 0:
+        print(&quot;No Student Records Found!&quot;)
+
+    else:
+        for s in students:
+
+            print(&quot;\n-------------------------&quot;)
+            print(&quot;Roll Number:&quot;, s[&quot;Roll Number&quot;])
+            print(&quot;Name:&quot;, s[&quot;Name&quot;])
+            print(&quot;Age:&quot;, s[&quot;Age&quot;])
+            print(&quot;Course:&quot;, s[&quot;Course&quot;])
+            print(&quot;Branch:&quot;, s[&quot;Branch&quot;])
+
+            if &quot;Percentage&quot; in s:
+                print(&quot;Percentage:&quot;, s[&quot;Percentage&quot;])
+                print(&quot;Grade:&quot;, s[&quot;Grade&quot;])
+
+def search_student():
+
+    roll = int(input(&quot;Enter Roll Number: &quot;))
+    for s in students:
+        if s[&quot;Roll Number&quot;] == roll:
+
+            print(&quot;\nStudent Found!&quot;)
+            print(s)
+            return
+
+    print(&quot;Student Not Found!&quot;)
+
+def delete_student():
+
+    roll = int(input(&quot;Enter Roll Number to Delete: &quot;))
+
+    for s in students:
+
+        if s[&quot;Roll Number&quot;] == roll:
+
+            students.remove(s)
+
+            print(&quot;Student Deleted Successfully!&quot;)
+            return
+
+    print(&quot;Student Not Found!&quot;)</pre><h3>JavaScript</h3><pre>function render() {
+  const q = $(&quot;search&quot;).value.trim().toLowerCase();
+  const list = students.filter(s =&gt;
+    String(s.roll).includes(q) || s.name.toLowerCase().includes(q));
+  $(&quot;rows&quot;).replaceChildren();
+
+  for (const s of list) {
+    const tr = $(&quot;rows&quot;).insertRow();
+    [s.roll, s.name, s.age, s.course, s.branch, s.percentage ?? &quot;-&quot;, s.grade ?? &quot;-&quot;]
+      .forEach(v =&gt; tr.insertCell().textContent = v);
+    const cell = tr.insertCell();
+    addButton(cell, &quot;Edit&quot;, &quot;plain&quot;, () =&gt; startEdit(s));
+    addButton(cell, &quot;Result&quot;, &quot;plain&quot;, () =&gt; openResult(s));
+    const del = addButton(cell, &quot;Delete&quot;, &quot;danger&quot;, () =&gt; {
+      if (del.textContent === &quot;Delete&quot;) { del.textContent = &quot;Confirm delete&quot;; return; }
+      students = students.filter(x =&gt; x !== s);
+      resetForm();
+      $(&quot;resultForm&quot;).hidden = true;
+      save(); render(); show(&quot;Student deleted.&quot;);
+    });
+  }
+
+  if (!list.length) {
+    const td = $(&quot;rows&quot;).insertRow().insertCell();
+    td.colSpan = 8;
+    td.textContent = students.length ? &quot;Student not found.&quot; : &quot;No student records yet. Add one above.&quot;;
+  }
+}
+
+function addButton(parent, text, style, onClick) {
+  const b = document.createElement(&quot;button&quot;);
+  b.type = &quot;button&quot;;
+  b.textContent = text;
+  b.className = style;
+  b.onclick = onClick;
+  parent.append(b);
+  return b;
+}</pre></details>
+
+
+  <section>
+    <h2>Files</h2>
+    <label>Upload CSV, Excel or JSON <input id="upload" type="file" accept=".csv,.xlsx,.json"></label>
+    <button type="button" id="exportBtn">Save as JSON</button>
+    <button type="button" id="templateBtn" class="plain">Download CSV template</button>
+  </section>
+<details class="code" open><summary>Box 4: Save, Load, Upload aur Template</summary><h3>Python</h3><pre>def save_records():
+
+    with open(&quot;students.json&quot;, &quot;w&quot;) as file:
+        json.dump(students, file, indent=4)
+
+    print(&quot;Records Saved Successfully!&quot;)
+
+def load_records():
+
+    global students
+
+    if os.path.exists(&quot;students.json&quot;):
+
+        with open(&quot;students.json&quot;, &quot;r&quot;) as file:
+            students = json.load(file)
+
+        print(&quot;Records Loaded Successfully!&quot;)
+
+def upload_student_file():
+
+    filename = input(&quot;Enter CSV/Excel File Path: &quot;)
+
+    if not os.path.exists(filename):
+        print(&quot;File Not Found!&quot;)
+        return
+
+    new_students = []
+
+    if filename.endswith(&quot;.csv&quot;):
+
+        with open(filename, &quot;r&quot;) as file:
+
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                new_students.append(row)
+
+    elif filename.endswith(&quot;.xlsx&quot;):
+
+        workbook = load_workbook(filename, data_only=True)
+        sheet = workbook.active
+
+        headers = [
+            cell.value for cell in sheet[1]
+        ]
+
+        for row in sheet.iter_rows(min_row=2, values_only=True):
+
+            student = dict(zip(headers, row))
+            new_students.append(student)
+
+    else:
+        print(&quot;Only CSV and XLSX Files Are Supported!&quot;)
+        return
+
+    count = 0
+
+    for row in new_students:
+
+        roll = int(row[&quot;Roll Number&quot;])
+
+        exists = False
+
+        for s in students:
+            if s[&quot;Roll Number&quot;] == roll:
+                exists = True
+                break
+
+        if exists:
+            print(&quot;Duplicate Roll Number Skipped:&quot;, roll)
+            continue
+
+        student = {
+            &quot;Roll Number&quot;: roll,
+            &quot;Name&quot;: row[&quot;Name&quot;],
+            &quot;Age&quot;: int(row[&quot;Age&quot;]),
+            &quot;Course&quot;: row[&quot;Course&quot;],
+            &quot;Branch&quot;: row[&quot;Branch&quot;]
+        }
+
+        students.append(student)
+        count += 1
+
+    print(count, &quot;Students Uploaded Successfully!&quot;)
+
+def create_template():
+
+    with open(&quot;student_template.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as file:
+
+        writer = csv.writer(file)
+
+        writer.writerow([
+            &quot;Roll Number&quot;,
+            &quot;Name&quot;,
+            &quot;Age&quot;,
+            &quot;Course&quot;,
+            &quot;Branch&quot;
+        ])
+
+        writer.writerow([
+            101,
+            &quot;Rahul Kumar&quot;,
+            20,
+            &quot;B.Tech&quot;,
+            &quot;CSE&quot; ])
+
+    print(&quot;CSV Template Created Successfully!&quot;)</pre><h3>JavaScript</h3><pre>function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(students)); }
+  catch { show(&quot;Browser storage is not available. Use Save as JSON.&quot;, true); }
+}
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+  catch { return []; }
+}
+
+function fromRow(row) {
+  const get = (a, b) =&gt; row[a] ?? row[b];
+  const s = {
+    roll: Number(get(&quot;Roll Number&quot;, &quot;roll&quot;)),
+    name: String(get(&quot;Name&quot;, &quot;name&quot;) ?? &quot;&quot;).trim(),
+    age: Number(get(&quot;Age&quot;, &quot;age&quot;)),
+    course: String(get(&quot;Course&quot;, &quot;course&quot;) ?? &quot;&quot;),
+    branch: String(get(&quot;Branch&quot;, &quot;branch&quot;) ?? &quot;&quot;)
+  };
+  const p = get(&quot;Percentage&quot;, &quot;percentage&quot;);
+  if (p !== undefined &amp;&amp; p !== &quot;&quot;) {
+    s.percentage = Number(p);
+    s.grade = get(&quot;Grade&quot;, &quot;grade&quot;) ?? getGrade(s.percentage);
+  }
+  return s;
+}
+
+$(&quot;upload&quot;).onchange = async e =&gt; {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    let rows;
+    if (file.name.toLowerCase().endsWith(&quot;.json&quot;)) {
+      rows = JSON.parse(await file.text());
+    } else {
+      const isCsv = file.name.toLowerCase().endsWith(&quot;.csv&quot;);
+      const book = isCsv
+        ? XLSX.read(await file.text(), { type: &quot;string&quot; })
+        : XLSX.read(await file.arrayBuffer());
+      rows = XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]]);
+    }
+    let added = 0, skipped = 0;
+    for (const s of rows.map(fromRow)) {
+      if (!s.roll || !s.name || students.some(x =&gt; x.roll === s.roll)) { skipped++; continue; }
+      students.push(s);
+      added++;
+    }
+    save(); render();
+    show(`${added} students uploaded, ${skipped} skipped (duplicate or incomplete).`);
+  } catch {
+    show(&quot;Could not read this file. Check the format and try again.&quot;, true);
+  }
+  e.target.value = &quot;&quot;;
+};
+
+function download(name, text, type) {
+  const a = document.createElement(&quot;a&quot;);
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() =&gt; URL.revokeObjectURL(a.href), 1000);
+}
+
+$(&quot;exportBtn&quot;).onclick = () =&gt;
+  download(&quot;students.json&quot;, JSON.stringify(students, null, 4), &quot;application/json&quot;);
+
+$(&quot;templateBtn&quot;).onclick = () =&gt;
+  download(&quot;student_template.csv&quot;,
+    &quot;Roll Number,Name,Age,Course,Branch\n101,Rahul Kumar,20,B.Tech,CSE\n&quot;, &quot;text/csv&quot;);</pre></details>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const KEY = "students";
+const $ = id => document.getElementById(id);
+const fields = ["roll", "name", "age", "course", "branch"];
+let students = load();
+let editRoll = null;
+let resultRoll = null;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+  catch { return []; }
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(students)); }
+  catch { show("Browser storage is not available. Use Save as JSON.", true); }
+}
+
+function show(text, isError = false) {
+  $("message").textContent = text;
+  $("message").className = isError ? "error" : "";
+}
+
+function getGrade(p) {
+  if (p >= 90) return "A+";
+  if (p >= 80) return "A";
+  if (p >= 70) return "B";
+  if (p >= 60) return "C";
+  if (p >= 40) return "D";
+  return "Fail";
+}
+
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = students.filter(s =>
+    String(s.roll).includes(q) || s.name.toLowerCase().includes(q));
+  $("rows").replaceChildren();
+
+  for (const s of list) {
+    const tr = $("rows").insertRow();
+    [s.roll, s.name, s.age, s.course, s.branch, s.percentage ?? "-", s.grade ?? "-"]
+      .forEach(v => tr.insertCell().textContent = v);
+    const cell = tr.insertCell();
+    addButton(cell, "Edit", "plain", () => startEdit(s));
+    addButton(cell, "Result", "plain", () => openResult(s));
+    const del = addButton(cell, "Delete", "danger", () => {
+      if (del.textContent === "Delete") { del.textContent = "Confirm delete"; return; }
+      students = students.filter(x => x !== s);
+      resetForm();
+      $("resultForm").hidden = true;
+      save(); render(); show("Student deleted.");
+    });
+  }
+
+  if (!list.length) {
+    const td = $("rows").insertRow().insertCell();
+    td.colSpan = 8;
+    td.textContent = students.length ? "Student not found." : "No student records yet. Add one above.";
+  }
+}
+
+function addButton(parent, text, style, onClick) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  b.className = style;
+  b.onclick = onClick;
+  parent.append(b);
+  return b;
+}
+
+function startEdit(s) {
+  editRoll = s.roll;
+  fields.forEach(f => $(f).value = s[f]);
+  $("roll").readOnly = true;
+  $("formTitle").textContent = "Update student";
+  $("saveBtn").textContent = "Update student";
+  $("cancelBtn").hidden = false;
+  $("studentForm").scrollIntoView();
+}
+
+function resetForm() {
+  editRoll = null;
+  $("studentForm").reset();
+  $("roll").readOnly = false;
+  $("formTitle").textContent = "Add student";
+  $("saveBtn").textContent = "Add student";
+  $("cancelBtn").hidden = true;
+}
+
+function openResult(s) {
+  resultRoll = s.roll;
+  $("resultForm").reset();
+  $("resultForm").hidden = false;
+  $("resultTitle").textContent = "Result for " + s.name;
+  $("resultForm").scrollIntoView();
+}
+
+$("studentForm").onsubmit = e => {
+  e.preventDefault();
+  const data = {
+    roll: Number($("roll").value),
+    name: $("name").value.trim(),
+    age: Number($("age").value),
+    course: $("course").value.trim(),
+    branch: $("branch").value.trim()
+  };
+  if (editRoll === null) {
+    if (students.some(s => s.roll === data.roll)) return show("Roll number already exists.", true);
+    students.push(data);
+    show("Student added.");
+  } else {
+    Object.assign(students.find(s => s.roll === editRoll), data);
+    show("Student updated.");
+  }
+  save(); resetForm(); render();
+};
+
+$("resultForm").onsubmit = e => {
+  e.preventDefault();
+  const s = students.find(x => x.roll === resultRoll);
+  if (!s) return;
+  const total = Number($("m1").value) + Number($("m2").value) + Number($("m3").value);
+  const p = total / 3;
+  s.percentage = Math.round(p * 100) / 100;
+  s.grade = getGrade(p);
+  save(); render();
+  show(`Total: ${total}, Percentage: ${s.percentage}%, Grade: ${s.grade}`);
+};
+
+$("cancelBtn").onclick = resetForm;
+$("closeResult").onclick = () => $("resultForm").hidden = true;
+$("search").oninput = render;
+
+// Accepts both "Roll Number" (Python file) and "roll" style keys
+function fromRow(row) {
+  const get = (a, b) => row[a] ?? row[b];
+  const s = {
+    roll: Number(get("Roll Number", "roll")),
+    name: String(get("Name", "name") ?? "").trim(),
+    age: Number(get("Age", "age")),
+    course: String(get("Course", "course") ?? ""),
+    branch: String(get("Branch", "branch") ?? "")
+  };
+  const p = get("Percentage", "percentage");
+  if (p !== undefined && p !== "") {
+    s.percentage = Number(p);
+    s.grade = get("Grade", "grade") ?? getGrade(s.percentage);
+  }
+  return s;
+}
+
+$("upload").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    let rows;
+    if (file.name.toLowerCase().endsWith(".json")) {
+      rows = JSON.parse(await file.text());
+    } else {
+      const isCsv = file.name.toLowerCase().endsWith(".csv");
+      const book = isCsv
+        ? XLSX.read(await file.text(), { type: "string" })
+        : XLSX.read(await file.arrayBuffer());
+      rows = XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]]);
+    }
+    let added = 0, skipped = 0;
+    for (const s of rows.map(fromRow)) {
+      if (!s.roll || !s.name || students.some(x => x.roll === s.roll)) { skipped++; continue; }
+      students.push(s);
+      added++;
+    }
+    save(); render();
+    show(`${added} students uploaded, ${skipped} skipped (duplicate or incomplete).`);
+  } catch {
+    show("Could not read this file. Check the format and try again.", true);
+  }
+  e.target.value = "";
+};
+
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("exportBtn").onclick = () =>
+  download("students.json", JSON.stringify(students, null, 4), "application/json");
+
+$("templateBtn").onclick = () =>
+  download("student_template.csv",
+    "Roll Number,Name,Age,Course,Branch\n101,Rahul Kumar,20,B.Tech,CSE\n", "text/csv");
+
+render();
+</script>
+</body>
+</html>
